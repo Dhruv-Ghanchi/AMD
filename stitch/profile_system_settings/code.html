@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile | NutriSense AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#003920",
+                    "on-secondary-fixed": "#25005a",
+                    "secondary-fixed": "#eaddff",
+                    "on-primary-fixed-variant": "#005231",
+                    "tertiary-fixed": "#ffdad7",
+                    "error-container": "#93000a",
+                    "on-tertiary-container": "#8f111d",
+                    "inverse-primary": "#006d43",
+                    "on-surface": "#e4e1e9",
+                    "on-error": "#690005",
+                    "on-error-container": "#ffdad6",
+                    "primary": "#43ed9e",
+                    "primary-container": "#00d084",
+                    "tertiary-fixed-dim": "#ffb3af",
+                    "tertiary-container": "#ff9b96",
+                    "secondary-container": "#6001d1",
+                    "surface-variant": "#35343a",
+                    "surface-tint": "#31e193",
+                    "surface-container-lowest": "#0e0e13",
+                    "surface-dim": "#131318",
+                    "surface-container-highest": "#35343a",
+                    "outline": "#859588",
+                    "on-secondary": "#3f008e",
+                    "on-tertiary-fixed": "#410005",
+                    "surface-container-low": "#1b1b20",
+                    "on-surface-variant": "#bacbbd",
+                    "surface-container": "#1f1f25",
+                    "tertiary": "#ffc3c0",
+                    "background": "#131318",
+                    "secondary": "#d2bbff",
+                    "error": "#ffb4ab",
+                    "surface-bright": "#39383e",
+                    "on-background": "#e4e1e9",
+                    "primary-fixed": "#59fead",
+                    "surface-container-high": "#2a292f",
+                    "outline-variant": "#3c4a40",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-secondary-container": "#c9aeff",
+                    "primary-fixed-dim": "#31e193",
+                    "on-primary-fixed": "#002111",
+                    "on-tertiary-fixed-variant": "#8e101c",
+                    "surface": "#131318",
+                    "on-primary-container": "#005331",
+                    "inverse-on-surface": "#303036",
+                    "on-tertiary": "#68000e",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "inverse-surface": "#e4e1e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #131318; color: #e4e1e9; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(53, 52, 58, 0.4); backdrop-filter: blur(16px); }
+        .ghost-border { border: 0.5px solid rgba(60, 74, 64, 0.25); }
+        .metric-gradient { background: linear-gradient(135deg, #43ed9e 0%, #00d084 100%); }
+    </style>
+</head>
+<body class="font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<header class="bg-[#131318]/80 backdrop-blur-xl docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-screen-2xl mx-auto">
+<div class="text-lg font-bold tracking-tighter text-[#e4e1e9] font-headline">NutriSense AI</div>
+<nav class="hidden md:flex items-center gap-8 font-['Inter'] tracking-tight">
+<a class="text-[#bacbbd] hover:text-[#e4e1e9] transition-colors" href="#">Dashboard</a>
+<a class="text-[#bacbbd] hover:text-[#e4e1e9] transition-colors" href="#">Log</a>
+<a class="text-[#bacbbd] hover:text-[#e4e1e9] transition-colors" href="#">Insights</a>
+<a class="text-[#bacbbd] hover:text-[#e4e1e9] transition-colors" href="#">Reports</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#bacbbd] hover:bg-[#43ed9e]/10 p-2 rounded-full transition-all">notifications</button>
+<button class="material-symbols-outlined text-[#43ed9e] border-b border-[#43ed9e] pb-1 p-2">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a fit athletic woman with a confident expression in a high-tech athletic studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkQaQ4cB1C2DAm3qHHFOnCF6KywrByHGSZWGWPi2LhylrtU9uXwd2-bDZOLe-gw7ugAYF_ReI4X6hbWmAlWjBhgHRPjR8ld9lt2MNvqYQHfdsfcHWMqHkPJkKAKa5EtD4S7kx6BMwycwdnieU0KIFIXHqKzUE-xmtaXzyaE9tp18FKIPzIBRdnc-H9qDwt07Hu0OjpIghoEFl7szePeefYDaUEscCK6P4MMHf7ltSLcU_bOKU0Gv55M5MnDZRg_uE2R0YCHfqIt8Y"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-64px)]">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 border-r border-[#3c4a40]/20 bg-[#131318] p-4 gap-2 sticky top-16">
+<div class="mb-8 px-2">
+<h2 class="text-xl font-black tracking-tighter text-[#43ed9e]">NutriSense AI</h2>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant/50">Biological Intel</p>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-[#bacbbd] hover:bg-white/5 transition-all font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined">grid_view</span> Home
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#bacbbd] hover:bg-white/5 transition-all font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined">restaurant</span> Journal
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#bacbbd] hover:bg-white/5 transition-all font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined">insights</span> Analytics
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#bacbbd] hover:bg-white/5 transition-all font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined">assessment</span> History
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-[#43ed9e]/10 text-[#43ed9e] font-medium rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span> Profile
+                </a>
+</div>
+<div class="mt-auto p-4 glass-card rounded-xl ghost-border text-center">
+<p class="text-xs text-on-surface-variant mb-3">Optimize your bio-data</p>
+<button class="w-full py-2 bg-primary text-on-primary font-bold text-sm rounded-lg hover:shadow-[0_0_20px_-5px_#43ed9e] transition-all">Upgrade to Pro</button>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 p-6 md:p-12 max-w-6xl mx-auto w-full">
+<!-- Hero Profile Section -->
+<section class="grid md:grid-cols-12 gap-8 items-start mb-16">
+<div class="md:col-span-4 flex flex-col items-center md:items-start">
+<div class="relative mb-6">
+<div class="w-40 h-40 rounded-full p-1 bg-gradient-to-tr from-primary to-secondary/30">
+<div class="w-full h-full rounded-full border-4 border-background overflow-hidden">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="high-detail portrait of a young woman with sharp features and a modern aesthetic against a dark moody background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU9N9KbPu2vJUvqPFF_hq-6d4r6DToT9qNwGdInnZTivENtAltoJBNDFh5X0wnl2Fcgh-orMzN1lHvGsduFdWs5AdFpJqR2OD6IKNGc1LGlkVnfK0NEKzYt-kPhqhoH962ReD19qjpmapNPd5RxmYNdLsoOAUKIQjS7GkXnv8z3wrQj1DWCEYd_qknOOxmCXAszgT3ZEqJbuiNLes-IKEZtR0ftB962d88Zo1GIVdWYTsMFtB9xMabghPP5xnRMeKGF6fkb3zFMF0"/>
+</div>
+</div>
+<div class="absolute bottom-2 right-4 w-6 h-6 bg-primary border-4 border-background rounded-full"></div>
+</div>
+<h1 class="text-3xl font-black tracking-tight text-on-surface mb-1">Elena Vance</h1>
+<p class="text-on-surface-variant font-medium flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                        Biological Identity Verified
+                    </p>
+</div>
+<div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4 h-full">
+<!-- Bio Stats Bento -->
+<div class="surface-container-high rounded-xl p-6 ghost-border relative overflow-hidden group">
+<p class="text-xs font-bold text-on-surface-variant/40 uppercase tracking-widest mb-2">Age</p>
+<div class="text-4xl font-black tracking-tighter text-on-surface">28</div>
+<p class="text-xs text-primary mt-2">Optimal Peak</p>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl text-on-surface-variant/5 opacity-10 group-hover:opacity-20 transition-all">calendar_today</span>
+</div>
+<div class="surface-container-high rounded-xl p-6 ghost-border relative overflow-hidden group">
+<p class="text-xs font-bold text-on-surface-variant/40 uppercase tracking-widest mb-2">Weight</p>
+<div class="text-4xl font-black tracking-tighter text-on-surface">64.2 <span class="text-lg font-medium text-on-surface-variant">kg</span></div>
+<p class="text-xs text-on-surface-variant mt-2">-1.2kg vs last week</p>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl text-on-surface-variant/5 opacity-10 group-hover:opacity-20 transition-all">monitor_weight</span>
+</div>
+<div class="surface-container-high rounded-xl p-6 ghost-border relative overflow-hidden group">
+<p class="text-xs font-bold text-on-surface-variant/40 uppercase tracking-widest mb-2">Body Fat</p>
+<div class="text-4xl font-black tracking-tighter text-primary">18.4 <span class="text-lg font-medium text-primary/60">%</span></div>
+<p class="text-xs text-on-surface-variant mt-2">Athletic Tier</p>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl text-on-surface-variant/5 opacity-10 group-hover:opacity-20 transition-all">fitness_center</span>
+</div>
+</div>
+</section>
+<!-- Integrations Section -->
+<section class="mb-12">
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="text-2xl font-black tracking-tight text-on-surface">Ecosystem Integrity</h2>
+<p class="text-on-surface-variant">Syncing real-time metabolic and biometrics markers.</p>
+</div>
+<div class="h-[1px] flex-1 mx-8 bg-outline-variant/30 hidden md:block"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Apple Health -->
+<div class="glass-card rounded-xl p-6 ghost-border flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface-variant after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary/40 peer-checked:after:bg-primary"></div>
+</label>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">Apple Health</h3>
+<p class="text-xs text-on-surface-variant">Vitals, Steps, Sleep</p>
+</div>
+</div>
+<!-- Oura -->
+<div class="glass-card rounded-xl p-6 ghost-border flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">adjust</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface-variant after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary/40 peer-checked:after:bg-primary"></div>
+</label>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">Oura Ring</h3>
+<p class="text-xs text-on-surface-variant">Readiness, HRV</p>
+</div>
+</div>
+<!-- Whoop -->
+<div class="glass-card rounded-xl p-6 ghost-border flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface-variant after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary/40 peer-checked:after:bg-primary"></div>
+</label>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">Whoop</h3>
+<p class="text-xs text-on-surface-variant">Strain, Recovery</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Security & AI Personalization -->
+<section class="grid md:grid-cols-2 gap-8">
+<div class="surface-container rounded-2xl p-8 ghost-border">
+<h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">security</span>
+                        Data Privacy Protocol
+                    </h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">Your biological data is encrypted using end-to-end zero-knowledge protocols. NutriSense AI never sells your biometric profile.</p>
+<button class="text-primary text-sm font-bold flex items-center gap-1 hover:gap-2 transition-all">
+                        Audit Access Logs <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="surface-container rounded-2xl p-8 ghost-border">
+<h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">psychology</span>
+                        AI Optimization Tuning
+                    </h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">Adjust the aggressiveness of nutritional recommendations based on your current performance goals.</p>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden relative">
+<div class="absolute left-0 top-0 h-full w-[70%] bg-gradient-to-r from-primary/50 to-primary"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] text-on-surface-variant uppercase font-bold">Maintenance</span>
+<span class="text-[10px] text-primary uppercase font-bold">High Performance</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- BottomNavBar for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-[#131318]/90 backdrop-blur-xl flex justify-around py-3 px-6 z-50 border-t border-outline-variant/10">
+<button class="flex flex-col items-center gap-1 text-[#bacbbd]">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#bacbbd]">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="text-[10px]">Log</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#bacbbd]">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-[10px]">Insights</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#43ed9e]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-[10px]">Profile</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Insights | NutriSense AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#003920",
+                    "on-secondary-fixed": "#25005a",
+                    "secondary-fixed": "#eaddff",
+                    "on-primary-fixed-variant": "#005231",
+                    "tertiary-fixed": "#ffdad7",
+                    "error-container": "#93000a",
+                    "on-tertiary-container": "#8f111d",
+                    "inverse-primary": "#006d43",
+                    "on-surface": "#e4e1e9",
+                    "on-error": "#690005",
+                    "on-error-container": "#ffdad6",
+                    "primary": "#43ed9e",
+                    "primary-container": "#00d084",
+                    "tertiary-fixed-dim": "#ffb3af",
+                    "tertiary-container": "#ff9b96",
+                    "secondary-container": "#6001d1",
+                    "surface-variant": "#35343a",
+                    "surface-tint": "#31e193",
+                    "surface-container-lowest": "#0e0e13",
+                    "surface-dim": "#131318",
+                    "surface-container-highest": "#35343a",
+                    "outline": "#859588",
+                    "on-secondary": "#3f008e",
+                    "on-tertiary-fixed": "#410005",
+                    "surface-container-low": "#1b1b20",
+                    "on-surface-variant": "#bacbbd",
+                    "surface-container": "#1f1f25",
+                    "tertiary": "#ffc3c0",
+                    "background": "#131318",
+                    "secondary": "#d2bbff",
+                    "error": "#ffb4ab",
+                    "surface-bright": "#39383e",
+                    "on-background": "#e4e1e9",
+                    "primary-fixed": "#59fead",
+                    "surface-container-high": "#2a292f",
+                    "outline-variant": "#3c4a40",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-secondary-container": "#c9aeff",
+                    "primary-fixed-dim": "#31e193",
+                    "on-primary-fixed": "#002111",
+                    "on-tertiary-fixed-variant": "#8e101c",
+                    "surface": "#131318",
+                    "on-primary-container": "#005331",
+                    "inverse-on-surface": "#303036",
+                    "on-tertiary": "#68000e",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "inverse-surface": "#e4e1e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(53, 52, 58, 0.4);
+            backdrop-filter: blur(16px);
+            border: 0.5px solid rgba(60, 74, 64, 0.2);
+        }
+        .emerald-glow {
+            filter: drop-shadow(0 0 8px rgba(67, 237, 158, 0.4));
+        }
+        .purple-glow {
+            filter: drop-shadow(0 0 8px rgba(210, 187, 255, 0.4));
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<nav class="bg-[#131318]/80 backdrop-blur-xl docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-lg font-bold tracking-tighter text-[#e4e1e9]">NutriSense AI</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-[#bacbbd] hover:text-[#e4e1e9] transition-colors font-['Inter'] tracking-tight" href="#">Dashboard</a>
+<a class="text-[#bacbbd] hover:text-[#e4e1e9] transition-colors font-['Inter'] tracking-tight" href="#">Log</a>
+<a class="text-[#43ed9e] border-b border-[#43ed9e] pb-1 font-['Inter'] tracking-tight" href="#">Insights</a>
+<a class="text-[#bacbbd] hover:text-[#e4e1e9] transition-colors font-['Inter'] tracking-tight" href="#">Reports</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#bacbbd] hover:bg-[#43ed9e]/10 p-2 rounded-full transition-all duration-300">notifications</button>
+<button class="material-symbols-outlined text-[#bacbbd] hover:bg-[#43ed9e]/10 p-2 rounded-full transition-all duration-300">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile avatar" data-alt="Close up portrait of a professional man with clean lighting and neutral background for profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDTBWr5BCLo2upMV_eG3bMxCTZFTOSBu401p3Tnivri6etH7rYJ80HLIVlLjhetlfgeA8ZcxoYuLefqOtKtlNwACeArz26Ku6AzAvs2G1WxG7bCpP-EqWKIP1GJnVdnbOVL5TnwgWmftvk9I9nYMwTVohbHkG7hCq7AKZK0WdAho741u4oQuq9k5Z7NlLhVZurpLtPEN-goGI5rGskB5sec8a03ua8L-F9Eqx3pqZVZKA2gegNMgYU4n7_iL2MNNJwuPi0pvP1b-k"/>
+</div>
+</div>
+</div>
+</nav>
+<div class="flex max-w-screen-2xl mx-auto">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-60px)] w-64 border-r border-[#3c4a40]/20 bg-[#131318] p-4 gap-2 sticky top-[60px]">
+<div class="mb-6 px-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div>
+<h2 class="text-sm font-black tracking-tighter text-[#43ed9e]">Biological Intel</h2>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">v2.4.0</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-[#bacbbd] hover:bg-white/5 hover:text-[#e4e1e9] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">grid_view</span>
+<span class="font-medium">Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#bacbbd] hover:bg-white/5 hover:text-[#e4e1e9] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">restaurant</span>
+<span class="font-medium">Journal</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-[#43ed9e]/10 text-[#43ed9e] rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#bacbbd] hover:bg-white/5 hover:text-[#e4e1e9] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">assessment</span>
+<span class="font-medium">History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#bacbbd] hover:bg-white/5 hover:text-[#e4e1e9] transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">person</span>
+<span class="font-medium">Profile</span>
+</a>
+</nav>
+<div class="mt-auto p-4 glass-card rounded-xl">
+<p class="text-xs text-on-surface-variant mb-3">Maximize your biological potential.</p>
+<button class="w-full py-2 bg-gradient-to-r from-primary to-primary-container text-on-primary-fixed font-bold text-sm rounded-lg active:scale-95 transition-transform">
+                    Upgrade to Pro
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 md:p-10 lg:p-12 overflow-hidden">
+<!-- Header Section -->
+<header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="max-w-2xl">
+<span class="text-primary font-mono text-sm tracking-widest uppercase mb-2 block">Analytical Engine v2</span>
+<h1 class="text-5xl md:text-6xl font-headline font-extrabold tracking-tighter text-on-surface">Intelligence.</h1>
+<p class="text-on-surface-variant mt-4 text-lg max-w-xl leading-relaxed">
+                        Deep-neural correlation analysis across your physiological markers and nutritional intake over the last 30 days.
+                    </p>
+</div>
+<div class="flex gap-2">
+<div class="glass-card px-4 py-2 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs font-mono">LIVE SYNC</span>
+</div>
+</div>
+</header>
+<!-- Bento Grid Insights -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Large Correlation Chart: Caffeine vs Sleep -->
+<section class="md:col-span-8 glass-card rounded-xl p-8 relative overflow-hidden group">
+<div class="flex justify-between items-start mb-12">
+<div>
+<h3 class="text-2xl font-bold tracking-tight">Caffeine vs Sleep Quality</h3>
+<p class="text-on-surface-variant text-sm mt-1">Inverse correlation strength: <span class="text-primary font-mono">0.82</span></p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant">Deep Sleep</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant">Caffeine (mg)</span>
+</div>
+</div>
+</div>
+<!-- Simplified Chart Visualization (Linear.app Style) -->
+<div class="h-64 w-full relative">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between opacity-10">
+<div class="w-full border-t border-outline"></div>
+<div class="w-full border-t border-outline"></div>
+<div class="w-full border-t border-outline"></div>
+<div class="w-full border-t border-outline"></div>
+</div>
+<!-- SVG Paths for Charts -->
+<svg class="w-full h-full" viewbox="0 0 800 200">
+<!-- Caffeine Line (Purple) -->
+<path class="purple-glow" d="M0,150 Q50,140 100,160 T200,80 T300,120 T400,40 T500,150 T600,170 T700,90 T800,110" fill="none" stroke="url(#purple-grad)" stroke-width="3"></path>
+<!-- Sleep Line (Emerald) -->
+<path class="emerald-glow" d="M0,50 Q50,60 100,40 T200,120 T300,80 T400,160 T500,50 T600,30 T700,110 T800,90" fill="none" stroke="url(#emerald-grad)" stroke-width="3"></path>
+<defs>
+<lineargradient id="emerald-grad" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#43ed9e"></stop>
+<stop offset="100%" stop-color="#00d084"></stop>
+</lineargradient>
+<lineargradient id="purple-grad" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#d2bbff"></stop>
+<stop offset="100%" stop-color="#6001d1"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<!-- AI Commentary Overlay -->
+<div class="mt-8 border-t border-outline-variant/30 pt-6 flex gap-6 items-start">
+<div class="w-12 h-12 bg-secondary/10 rounded-full flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<p class="text-sm leading-relaxed text-on-surface-variant">
+<strong class="text-secondary">Insight:</strong> Consuming &gt;200mg caffeine after 2:00 PM correlates with a 24% reduction in REM latency. Your optimal cutoff for peak recovery is <span class="text-on-surface font-mono">13:45</span>.
+                            </p>
+</div>
+</div>
+</section>
+<!-- Recovery Metric Card -->
+<section class="md:col-span-4 bg-surface-container-highest rounded-xl p-8 flex flex-col justify-between border border-primary/20 relative overflow-hidden group">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-all duration-500"></div>
+<div>
+<span class="text-[10px] font-mono text-primary tracking-widest uppercase">Biological Score</span>
+<h3 class="text-3xl font-bold mt-2">Recovery Alpha</h3>
+</div>
+<div class="relative">
+<div class="text-[80px] font-extrabold tracking-tighter leading-none text-primary emerald-glow">92</div>
+<div class="text-xs font-mono text-on-surface-variant mt-2">+4.2% FROM LAST WEEK</div>
+</div>
+<p class="text-sm text-on-surface-variant leading-tight">
+                        Your protein-to-weight ratio (1.8g/kg) is perfectly matched to your current metabolic demands.
+                    </p>
+</section>
+<!-- Data Chip Feed -->
+<section class="md:col-span-4 glass-card rounded-xl p-6">
+<h4 class="text-xs font-mono text-on-surface-variant uppercase tracking-widest mb-6">Neural Tokens</h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between group">
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Glucose Stability</span>
+<div class="flex gap-1">
+<div class="w-1.5 h-6 bg-primary rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary/20 rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between group">
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Hydration Index</span>
+<div class="flex gap-1">
+<div class="w-1.5 h-6 bg-primary rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary/20 rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary/20 rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between group">
+<span class="text-sm text-on-surface group-hover:text-primary transition-colors">Hormonal Balance</span>
+<div class="flex gap-1">
+<div class="w-1.5 h-6 bg-primary rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Protein vs Recovery Asymmetric Card -->
+<section class="md:col-span-8 glass-card rounded-xl p-8 flex flex-col md:flex-row gap-8">
+<div class="flex-1">
+<h3 class="text-2xl font-bold mb-4">Protein Intake vs Recovery</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">
+                            A non-linear relationship exists between your leucine intake and post-workout inflammation markers.
+                        </p>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container rounded-lg">
+<span class="text-[10px] text-on-surface-variant uppercase font-mono">Max Benefit</span>
+<div class="text-xl font-bold">165g / Day</div>
+</div>
+<div class="p-4 bg-surface-container rounded-lg">
+<span class="text-[10px] text-on-surface-variant uppercase font-mono">Inflammation Reduction</span>
+<div class="text-xl font-bold text-primary">12.4%</div>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 flex items-center justify-center p-4 bg-surface-container-low rounded-xl">
+<!-- Abstract Visualization -->
+<div class="relative w-full aspect-video flex items-end gap-1 px-4">
+<div class="flex-1 bg-primary/10 h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/40 h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/60 h-[85%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[100%] rounded-t-sm shadow-[0_0_15px_rgba(67,237,158,0.3)]"></div>
+<div class="flex-1 bg-primary/80 h-[90%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/50 h-[70%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/30 h-[40%] rounded-t-sm"></div>
+</div>
+</div>
+</section>
+<!-- Micro-Commentary Feed -->
+<section class="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-card p-6 rounded-xl border-l-4 border-secondary">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-sm">tips_and_updates</span>
+<span class="text-[10px] font-mono text-on-surface-variant">MICRONUTRIENT TREND</span>
+</div>
+<p class="text-sm font-medium text-on-surface">Magnesium intake is below threshold during high-stress windows. Consider 200mg supplemental boost.</p>
+</div>
+<div class="glass-card p-6 rounded-xl border-l-4 border-primary">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+<span class="text-[10px] font-mono text-on-surface-variant">PERFORMANCE SYNC</span>
+</div>
+<p class="text-sm font-medium text-on-surface">Your peak glucose window aligns with your 6 PM workout session. Energy utilization is 100% efficient.</p>
+</div>
+<div class="glass-card p-6 rounded-xl border-l-4 border-outline">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-outline text-sm">history</span>
+<span class="text-[10px] font-mono text-on-surface-variant">LONG-TERM PROJECTION</span>
+</div>
+<p class="text-sm font-medium text-on-surface">Current metabolic trajectory suggests a 2% lean muscle mass increase by next month.</p>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Bottom Navigation for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 glass-card border-t-0 z-50 flex justify-around items-center p-4">
+<button class="flex flex-col items-center gap-1 text-[#bacbbd]">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#bacbbd]">
+<span class="material-symbols-outlined">restaurant</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#bacbbd]">
+<span class="material-symbols-outlined">assessment</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#bacbbd]">
+<span class="material-symbols-outlined">person</span>
+</button>
+</nav>
+<!-- FAB (Suppressed as per rules for Details/Settings/Transactional screens, but Insights is a dashboard-level summary where a log action might be relevant. Following instruction to only render if primary purpose aligns: Insights is analysis, Log is action. Suppressing to maintain minimalist focus.) -->
+</body></html>

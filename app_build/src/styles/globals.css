@@ -1,0 +1,126 @@
+/* ─── Google Fonts (must be first) ──────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties (mirrors Tailwind config) ───────────────────── */
+:root {
+  --color-primary:                   #43ed9e;
+  --color-primary-container:         #00d084;
+  --color-secondary:                  #d2bbff;
+  --color-background:                #131318;
+  --color-surface:                   #131318;
+  --color-surface-container-low:     #1b1b20;
+  --color-surface-container:         #1f1f25;
+  --color-surface-container-high:    #2a292f;
+  --color-surface-container-highest: #35343a;
+  --color-on-surface:                #e4e1e9;
+  --color-on-surface-variant:        #bacbbd;
+  --color-outline-variant:           #3c4a40;
+  --color-error:                     #ffb4ab;
+}
+
+/* ─── Base Resets ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ─── Glass Card Pattern ─────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(53, 52, 58, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 0.5px solid rgba(60, 74, 64, 0.25);
+}
+
+.glass-panel {
+  background: rgba(53, 52, 58, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 0.5px solid rgba(60, 74, 64, 0.20);
+}
+
+/* ─── Ghost Border ────────────────────────────────────────────────────────── */
+.ghost-border {
+  border: 0.5px solid rgba(60, 74, 64, 0.25);
+}
+
+/* ─── Ambient Glow Effects ───────────────────────────────────────────────── */
+.emerald-glow    { box-shadow: 0 0 30px -5px rgba(67, 237, 158, 0.15); }
+.purple-glow     { box-shadow: 0 0 30px -5px rgba(210, 187, 255, 0.15); }
+.emerald-glow-lg { box-shadow: 0 0 40px -10px rgba(67, 237, 158, 0.3); }
+
+/* ─── Gradient Border (AI Suggestion Card) ───────────────────────────────── */
+.dual-glow {
+  border: 1px solid transparent;
+  background-image: linear-gradient(#131318, #131318),
+                    linear-gradient(to right, #43ed9e, #d2bbff);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* ─── Radial Progress Ring ───────────────────────────────────────────────── */
+.radial-progress {
+  --value: 0;
+  --size: 10rem;
+  --thickness: 0.875rem;
+  display: grid;
+  place-content: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #131318 80%, transparent 0 100%),
+    conic-gradient(var(--color) calc(var(--value) * 1%), #1f1f25 0);
+}
+
+/* ─── Skeleton Shimmer ───────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(53, 52, 58, 0.4) 25%,
+    rgba(53, 52, 58, 0.7) 50%,
+    rgba(53, 52, 58, 0.4) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ─── Material Symbols ───────────────────────────────────────────────────── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ─── Scrollbar Styling ──────────────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 4px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: var(--color-outline-variant); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-on-surface-variant); }
+
+/* ─── Focus Visible Rings ────────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ─── Selection ──────────────────────────────────────────────────────────── */
+::selection { background-color: rgba(67, 237, 158, 0.3); }
